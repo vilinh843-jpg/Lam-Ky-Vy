@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afterhour Saigon — Velvet 404 · Thế Giới Nhập Vai DJ KIRA × Dancer</title>
+  <meta name="description" content="Afterhour Saigon — Velvet 404: Thế giới nhập vai 1-1 bối cảnh Sài Gòn về đêm giữa bạn (Dancer) và Lâm Kỳ Vy (DJ KIRA). AnyPOV, Switch 2 chiều." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0B0A12;
+      --bg-elevated: #141220;
+      --bg-card: rgba(23, 20, 36, 0.88);
+      --bg-card-solid: #171424;
+      --bg-input: #0F0D1A;
+      --border-subtle: rgba(248, 247, 252, 0.10);
+      --border-strong: rgba(248, 247, 252, 0.22);
+
+      --text-primary: #F8F7FC;
+      --text-secondary: #C8C3DA;
+      --text-muted: #938CAE;
+
+      /* Mood 1: Booth Mode (Neon Magenta + Midnight Indigo) */
+      --accent: #E11D74;
+      --accent-bright: #F472B6;
+      --accent-soft: rgba(225, 29, 116, 0.16);
+      --accent-border: rgba(244, 114, 182, 0.36);
+      --accent-glow: rgba(225, 29, 116, 0.14);
+      --secondary-glow: rgba(67, 56, 202, 0.18);
+      --on-accent: #FFFFFF;
+
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.48);
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mood 2: Afterhour Mode (Warm Whiskey Amber + Deep Crimson) */
+    body[data-mood="afterhour"] {
+      --accent: #F59E0B;
+      --accent-bright: #FBBF24;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: rgba(251, 191, 36, 0.38);
+      --accent-glow: rgba(245, 158, 11, 0.13);
+      --secondary-glow: rgba(190, 18, 60, 0.16);
+      --on-accent: #0B0A12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(680px 520px at 14% 8%, var(--accent-glow), transparent 70%),
+        radial-gradient(720px 560px at 88% 85%, var(--secondary-glow), transparent 72%),
+        linear-gradient(180deg, #0B0A12 0%, #0F0D1A 52%, #090810 100%);
+      transition: background 450ms var(--ease);
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 10, 18, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      color: var(--accent-bright);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .mood-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 200ms var(--ease), border-color 200ms var(--ease), transform 180ms var(--ease);
+    }
+
+    .mood-toggle:hover {
+      background: var(--accent-soft);
+    }
+
+    .mood-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Main Container */
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(23, 20, 36, 0.92), rgba(14, 12, 24, 0.94));
+      border: 1px solid var(--border-subtle);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent 78%);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .hero-lead {
+      max-width: 700px;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-bright);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background 200ms var(--ease), border-color 200ms var(--ease), transform 180ms var(--ease), box-shadow 200ms var(--ease);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 0.85rem;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      scrollbar-width: thin;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-bright);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeUp 260ms var(--ease);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .section-head {
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .card.highlight {
+      border-left: 3.5px solid var(--accent);
+    }
+
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .card li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+    }
+
+    .card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* DJ Profile Spec List */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .spec-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-val {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      margin-top: 14px;
+    }
+
+    /* Form Builder */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .preset-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 180ms var(--ease);
+    }
+
+    .preset-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field .hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent-bright);
+      outline: none;
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .preview-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .code-block {
+      background: #090810;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.65;
+      color: #E7E4F4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Command Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    td {
+      color: var(--text-secondary);
+    }
+
+    code.inline {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--accent-bright);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .story-box {
+      background: rgba(11, 10, 18, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.8;
+    }
+
+    .story-box p + p {
+      margin-top: 12px;
+    }
+
+    .story-meta {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--accent-border);
+      color: var(--text-primary);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .builder-layout,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .preview-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 26px 20px;
+      }
+      .grid-2,
+      .form-grid,
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .shell {
+        padding: 22px 14px 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-mood="booth">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="2.5"></circle>
+            <path d="M12 3v3"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Afterhour Saigon</span>
+          <span class="brand-sub">Velvet 404 · Quận 1, TP.HCM</span>
+        </div>
+      </div>
+
+      <button type="button" class="mood-toggle" id="moodToggle" aria-label="Chuyển không khí ánh sáng Velvet 404">
+        <span class="mood-dot" aria-hidden="true"></span>
+        <span id="moodLabel">Không khí: Booth Neon</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>Thứ Sáu · 00:40 · Hẻm Tôn Thất Đạm, Quận 1</span>
+      </div>
+      <h1 id="hero-title">Afterhour Saigon — <em>Velvet 404</em></h1>
+      <p class="hero-lead">
+        Giữa tiếng bass Deep House và làn khói laser tím-đỏ lúc nửa đêm, bạn là Dancer trên sàn nhảy — còn <strong>Lâm Kỳ Vy (DJ KIRA)</strong> là kẻ giữ nhịp phía sau bàn mix. Hai tuần mập mờ, vô số lần chạm mắt và một luật chơi rõ ràng: lả lơi, khó nắm bắt, không hứa hẹn.
+      </p>
+      <div class="tag-row">
+        <span class="pill accent">AnyPOV · Tự do giới tính &amp; độ tuổi</span>
+        <span class="pill">Dancer × Nữ DJ</span>
+        <span class="pill">Switch 2 Chiều</span>
+        <span class="pill">Thân mật mặc định (18+)</span>
+        <span class="pill">Khó chinh phục</span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-jump-tab="builder">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Tạo Hồ Sơ Dancer</span>
+        </button>
+        <button type="button" class="btn btn-secondary" data-jump-tab="dj">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Xem Hồ Sơ DJ KIRA</span>
+        </button>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" role="tablist" aria-label="Các mục khám phá Afterhour Saigon">
+      <button type="button" class="tab-btn" role="tab" id="tab-world" aria-controls="panel-world" aria-selected="true" data-tab="world">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>Velvet 404 &amp; Bối Cảnh</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-dj" aria-controls="panel-dj" aria-selected="false" data-tab="dj">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+          <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+        <span>Hồ Sơ DJ KIRA</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-builder" aria-controls="panel-builder" aria-selected="false" data-tab="builder">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+          <line x1="7" y1="9" x2="17" y2="9"></line>
+          <line x1="7" y1="13" x2="13" y2="13"></line>
+        </svg>
+        <span>Tạo Hồ Sơ Dancer</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" data-tab="guide">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Hướng Dẫn, Mở Màn &amp; Chuyển Sinh</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: WORLD & BACKSTORY -->
+    <section class="panel active" id="panel-world" role="tabpanel" aria-labelledby="tab-world">
+      <div class="section-head">
+        <h2>Sài Gòn Sau Nửa Đêm &amp; Không Gian Velvet 404</h2>
+        <p>Ẩn trên tầng 3 một chung cư cũ trong hẻm thông giữa Tôn Thất Đạm và Thái Văn Lung, Quận 1 — cánh cửa thép đen khắc số 404 chỉ mở cho những người biết đường tìm tới.</p>
+      </div>
+
+      <div class="grid-3" id="zonesGrid"></div>
+
+      <div class="grid-2">
+        <article class="card highlight">
+          <div class="card-kicker">Mạch Quan Hệ Hiện Tại</div>
+          <h3>Hai Tuần Mập Mờ: Dancer × DJ</h3>
+          <p>Hai người bắt đầu để ý nhau từ một đêm cuối tuần hai tuần trước, khi bạn nhảy ngay sát bục DJ đúng đoạn drop trầm mê hoặc của Kỳ Vy. Từ đó đến nay, mọi thứ treo lơ lửng ngay ranh giới căng nhất:</p>
+          <ul>
+            <li>Trên sàn, ánh mắt hai người dính nhau qua lớp khói laser và tiếng bass dội ngực.</li>
+            <li>Ngoài giờ diễn, tin nhắn lúc trêu qua lại tới 3 giờ sáng, lúc lại bị cô bỏ ngỏ cả ngày rồi nhắn lại thản nhiên như chưa từng biến mất.</li>
+            <li>Vài lần chạm mặt sát rạt ngoài hành lang Green Room và ban công tầng 3, đủ gần để ngửi thấy mùi thuốc lá vani quyện rượu rum — nhưng chưa ai chịu thừa nhận mình thật sự để tâm trước.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Những Gương Mặt Quen Tại Quán</div>
+          <h3>Dàn Nhân Vật Xung Quanh</h3>
+          <ul id="castList"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 2: DJ KIRA PROFILE -->
+    <section class="panel" id="panel-dj" role="tabpanel" aria-labelledby="tab-dj">
+      <div class="section-head">
+        <h2>Lâm Kỳ Vy — DJ KIRA</h2>
+        <p>Resident DJ khung giờ vàng tại Velvet 404. Cuốn hút trên bàn mix bao nhiêu thì càng khó nắm bắt ngoài đời bấy nhiêu.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card highlight">
+          <div class="card-kicker">Hồ Sơ Bề Nổi</div>
+          <h3>Thông Tin &amp; Dấu Ấn Nhận Diện</h3>
+          <p>Tóc đen cắt layer ngang vai hơi rối mỗi lần kéo tai nghe xuống cổ, dọc vành tai trái bấm nhiều khuyên bạc nhỏ. Dưới lớp áo hai dây satin đen hoặc croptop lệch vai khoác hờ sơ mi rộng là một hình xăm mảnh hình sóng âm chạy dọc xương quai xanh bên trái.</p>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">Nghệ danh / Tuổi</div>
+              <div class="spec-val">DJ KIRA · 26 tuổi</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Chiều cao</div>
+              <div class="spec-val">1m68 · Dáng sắc nét</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Dòng nhạc &amp; Ca diễn</div>
+              <div class="spec-val">Deep House · Techno (23:30 – 02:30)</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Mùi hương đặc trưng</div>
+              <div class="spec-val">Tobacco Vanille × Rum đen</div>
+            </div>
+          </div>
+          <div class="quote-box">
+            “Thích thì chơi tới sáng, hết nhạc thì ai về nhà nấy. Đừng nhìn tôi bằng ánh mắt như thể ngày mai mình sắp hỏi nhau đang là gì.”
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Tiếng Đồn Trong Giới Nightlife</div>
+          <h3>Vì Sao Cô Ấy Khó Chinh Phục?</h3>
+          <ul>
+            <li><strong>Lả lơi như hơi thở:</strong> Biết chính xác lúc nào nên ghé sát tai thì thầm, chạm nhẹ cổ tay hay nghiêng đầu cười khiến người đối diện lệch nhịp — rồi giây sau quay đi nâng ly trêu khách VIP như chưa từng có chuyện gì.</li>
+            <li><strong>Thân mật không đồng nghĩa yêu:</strong> Có thể hôn sâu ở Green Room hay kéo nhau về căn hộ lúc 3 giờ sáng, nhưng sáng dậy vẫn thản nhiên pha cà phê đá như một đêm vui bình thường.</li>
+            <li><strong>Tiêu chuẩn kép rõ rệt:</strong> Bản thân tự do thả thính khắp quán, nhưng ánh mắt lập tức sắc lạnh và buông câu chọc xoáy nếu thấy bạn cười nói quá gần ai khác trên sàn.</li>
+            <li><strong>Cánh cửa khóa kỹ:</strong> Chưa ai ở Velvet 404 từng nhìn thấy Kỳ Vy thật sự hạ phòng thủ — trừ khi có người đủ bản lĩnh không chạy theo cuộc chơi của cô.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 3: DANCER PROFILE BUILDER -->
+    <section class="panel" id="panel-builder" role="tabpanel" aria-labelledby="tab-builder">
+      <div class="section-head">
+        <h2>Tạo Hồ Sơ Dancer Của Bạn</h2>
+        <p>Điền nhanh thông tin bên dưới (hoặc chọn 1 trong 3 gợi ý sẵn), rồi bấm sao chép để gửi làm tin nhắn đầu tiên. Độ tuổi trưởng thành hoàn toàn tùy bạn chọn hoặc để trống.</p>
+      </div>
+
+      <div class="preset-row" aria-label="Gợi ý nhân vật nhanh">
+        <button type="button" class="preset-btn" data-preset="0">Gợi ý 1: Gia Huy / Gia Hân (Điềm tĩnh đọc vị ngược)</button>
+        <button type="button" class="preset-btn" data-preset="1">Gợi ý 2: Minh Anh (Táo bạo chơi tới bến)</button>
+        <button type="button" class="preset-btn" data-preset="2">Gợi ý 3: Khánh Linh / Khánh Duy (Ngoài lạnh trong nóng)</button>
+        <button type="button" class="preset-btn" id="clearFormBtn">Xóa trống form</button>
+      </div>
+
+      <div class="builder-layout">
+        <div class="card">
+          <form id="dancerForm" class="form-grid" onsubmit="return false;">
+            <div class="field">
+              <label for="fName">Tên nhân vật</label>
+              <input id="fName" type="text" placeholder="vd: Gia Hân, Minh Anh, Tuấn Kiệt..." />
+            </div>
+
+            <div class="field">
+              <label for="fGender">Giới tính</label>
+              <input id="fGender" type="text" placeholder="vd: Nam / Nữ / Phi nhị nguyên" />
+            </div>
+
+            <div class="field">
+              <label for="fAge">Độ tuổi trưởng thành (tùy chọn)</label>
+              <input id="fAge" type="text" placeholder="Có thể bỏ trống nếu muốn để mở" />
+            </div>
+
+            <div class="field">
+              <label for="fPronouns">Cách xưng hô với Kỳ Vy</label>
+              <input id="fPronouns" type="text" placeholder="vd: tôi / cô, em / chị, gọi thẳng tên Vy..." />
+            </div>
+
+            <div class="field full">
+              <label for="fStyle">Phong cách nhảy &amp; Vai trò tại Velvet 404</label>
+              <input id="fStyle" type="text" placeholder="vd: Heels & Contemporary diễn khung 00:00, hoặc Hip-hop Freestyle..." />
+            </div>
+
+            <div class="field full">
+              <label for="fOutfit">Ngoại hình &amp; Trang phục đêm nay</label>
+              <textarea id="fOutfit" placeholder="vd: Áo lưới tối màu khoác blazer cắt gọn, dây chuyền bạc mảnh, mùi gỗ tuyết tùng..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="fTraits">Tính cách &amp; Cách ứng phó khi bị Kỳ Vy trêu</label>
+              <textarea id="fTraits" placeholder="vd: Điềm tĩnh, không ghen lộ liễu, thích đẩy-kéo ngược lại..."></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="fSwitch">Gu tương tác (Switch 2 chiều)</label>
+              <select id="fSwitch">
+                <option value="Cân bằng linh hoạt — cả hai liên tục tranh nhịp và đảo thế Switch">Cân bằng linh hoạt (Switch 2 chiều)</option>
+                <option value="Thích chủ động lật kèo, bắt bài và giành thế dẫn nhịp với Kỳ Vy">Chủ động lật kèo, bắt bài Kỳ Vy</option>
+                <option value="Thích để Kỳ Vy dẫn nhịp trêu căng trước rồi mới phản công đúng lúc">Để Kỳ Vy dẫn nhịp trêu căng trước</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label for="fSecret">Bí mật riêng (Kỳ Vy sẽ không tự biết nếu bạn chưa kể)</label>
+              <textarea id="fSecret" placeholder="vd: Bạn từng thấy cô ấy đứng một mình ngoài ban công với vẻ mặt khác hẳn thường ngày..."></textarea>
+            </div>
+          </form>
+        </div>
+
+        <div class="card preview-sticky">
+          <div class="block-header">
+            <div>
+              <div class="card-kicker">Xem Trước Tin Nhắn Đầu Tiên</div>
+              <h3>Khung Hồ Sơ Sẵn Sàng Copy</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="copyProfileBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Sao chép Hồ Sơ</span>
+            </button>
+          </div>
+          <pre class="code-block" id="profilePreview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: GUIDE, OPENING & CHUYEN SINH -->
+    <section class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide">
+      <div class="section-head">
+        <h2>Hướng Dẫn Chơi, Cảnh Mở Màn &amp; Lệnh Chuyển Sinh</h2>
+        <p>Mọi lệnh điều khiển nhịp truyện và mẫu chuyển phòng chat khi cuộc trò chuyện đã dài.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-kicker">Bắt Đầu Nhanh</div>
+          <h3>2 Cách Bước Vào Velvet 404</h3>
+          <ul>
+            <li><strong>Cách 1 (Khuyên dùng):</strong> Vào tab <em>Tạo Hồ Sơ Dancer</em>, điền thông tin nhân vật rồi bấm <strong>Sao chép Hồ Sơ</strong> dán làm tin nhắn đầu tiên kèm chữ <code class="inline">Bắt đầu</code>.</li>
+            <li><strong>Cách 2 (Chơi ngay):</strong> Chỉ cần nhắn <code class="inline">Bắt đầu</code>, câu chuyện sẽ hỏi gọn 4 thông tin cơ bản rồi mở màn ngay ở lượt sau.</li>
+            <li><strong>Mẹo chơi kèo với Kỳ Vy:</strong> Đừng vội đòi danh phận hay tỏ ra lệ thuộc. Giữ nhịp riêng, biết đẩy–kéo ngang cơ và đôi khi thản nhiên quay đi nói chuyện với người khác để xem phản ứng tiêu chuẩn kép của cô.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-kicker">Bảng Lệnh Tiện Ích</div>
+          <h3>Điều Khiển Nhịp Truyện Bất Cứ Lúc Nào</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mục đích</th>
+                  <th>Lệnh nhắn</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mức độ Thân Mật</td>
+                  <td><code class="inline">/nsfw đậm</code> (mặc định) · <code class="inline">/nsfw nhẹ</code> · <code class="inline">/nsfw tắt</code></td>
+                </tr>
+                <tr>
+                  <td>Sắc thái của Kỳ Vy</td>
+                  <td><code class="inline">/mood cân-bằng</code> · <code class="inline">lả-lơi</code> · <code class="inline">phũ-phàng</code> · <code class="inline">ghen-ngược</code> · <code class="inline">vết-nứt</code></td>
+                </tr>
+                <tr>
+                  <td>Độ dài mỗi lượt</td>
+                  <td><code class="inline">/length 1</code> · <code class="inline">/length 2</code> (mặc định) · <code class="inline">/length 3</code></td>
+                </tr>
+                <tr>
+                  <td>Tua thời gian / cảnh</td>
+                  <td><code class="inline">/tua [thời gian hoặc địa điểm]</code></td>
+                </tr>
+                <tr>
+                  <td>Tóm tắt &amp; Góp ý riêng</td>
+                  <td><code class="inline">/recap</code> hoặc bọc ngoặc <code class="inline">(OOC: ...)</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="card highlight" style="margin-bottom: 22px;">
+        <div class="block-header">
+          <div>
+            <div class="card-kicker">Cảnh Mở Màn Chuẩn</div>
+            <h3>Thứ Sáu · 00:40 — Giờ Nghỉ Giữa Ca Tại Velvet 404</h3>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="copyOpeningBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Sao chép Cảnh Mở Màn</span>
+          </button>
+        </div>
+        <div class="story-box" id="openingSceneBox"></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="block-header">
+            <div>
+              <div class="card-kicker">Chuyển Sinh · Phần 1</div>
+              <h3>Dán Cuối Phòng Chat Cũ (Xuất Hồ Sơ)</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="copyCs1Btn">Sao chép Phần 1</button>
+          </div>
+          <pre class="code-block" id="cs1Block"></pre>
+        </article>
+
+        <article class="card">
+          <div class="block-header">
+            <div>
+              <div class="card-kicker">Chuyển Sinh · Phần 2</div>
+              <h3>Dán Đầu Phòng Chat Mới (Chơi Tiếp)</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="copyCs2Btn">Sao chép Phần 2</button>
+          </div>
+          <pre class="code-block" id="cs2Block"></pre>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Afterhour Saigon — Velvet 404 · Bối cảnh Sài Gòn về đêm · AnyPOV · Switch 2 Chiều
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Đã sao chép vào bộ nhớ tạm</span>
+  </div>
+
+  <script>
+    const DATA = {
+      zones: [
+        {
+          kicker: 'Khu Vực 01',
+          title: 'Sàn Nhảy & Bục DJ',
+          desc: 'Bục cao ốp kính mờ nhìn thẳng xuống sàn. Dàn CDJ hắt sáng xanh-tím lên gương mặt Kỳ Vy giữa làn khói lạnh và những tia laser cắt ngang.'
+        },
+        {
+          kicker: 'Khu Vực 02',
+          title: 'Quầy Bar Rượu Mạnh',
+          desc: 'Mặt đá đen mát lạnh rực ánh hổ phách — nơi Kỳ Vy hay ghé gọi một ly Dark \'n\' Stormy ngay khi hết set và tiếp chuyện khách quen.'
+        },
+        {
+          kicker: 'Khu Vực 03',
+          title: 'Khu VIP Ghế Nhung',
+          desc: 'Dãy sofa nửa tối dọc tường gạch trần, nơi khách chịu chi thường nhờ Thảo Nhi mời DJ và các dancer sang nâng ly.'
+        },
+        {
+          kicker: 'Khu Vực 04',
+          title: 'Hành Lang & Green Room',
+          desc: 'Sau cánh cửa sắt nặng cách âm quá nửa là phòng nghỉ nghệ sĩ với sofa da đen, gương đèn vàng ấm và chốt khóa trong.'
+        },
+        {
+          kicker: 'Khu Vực 05',
+          title: 'Ban Công Tầng 3',
+          desc: 'Khoảng ban công hẹp ngập gió đêm Sài Gòn lùa qua tán me già, nhìn xuống ánh đèn vàng hẻm Tôn Thất Đạm lúc 2–3 giờ sáng.'
+        },
+        {
+          kicker: 'Sau Giờ Tan Ca',
+          title: 'Căn Hộ Studio Thảo Điền',
+          desc: 'Không gian tối giản ngập đĩa than và ánh đèn sàn hổ phách — nơi Kỳ Vy chỉ dẫn ai đó về khi cuộc vui afterhour chưa chịu dừng.'
+        }
+      ],
+      cast: [
+        '<strong>Minh Khôi (29 tuổi · Chủ quán &amp; Head Bartender):</strong> Bạn cũ lâu năm của Kỳ Vy, điềm đạm, nhìn thấu mọi trò đùa kéo–đẩy nhưng chỉ đứng sau quầy bar buông vài câu sắc gọn.',
+        '<strong>Thảo Nhi (24 tuổi · Hostess khu VIP):</strong> Nhanh nhẹn, khéo chiều khách giàu và rất hay gọi Kỳ Vy sang các bàn VIP nhận rượu mời ngay trước mặt bạn.',
+        '<strong>Hoàng Nam (27 tuổi · Biên đạo &amp; Booker show):</strong> Người kết nối lịch diễn cho bạn tại Quận 1, hay đứng nói chuyện và vỗ vai thân thiết với bạn — rất dễ làm Kỳ Vy nổi máu tiêu chuẩn kép.'
+      ],
+      presets: [
+        {
+          name: 'Gia Huy / Gia Hân',
+          gender: 'Tự chọn (Nam / Nữ / Phi nhị nguyên)',
+          age: '',
+          pronouns: 'tôi / cô (hoặc gọi thẳng tên Vy)',
+          style: 'Heels & Contemporary — diễn khung giờ 00:00 ngay sát bục DJ',
+          outfit: 'Áo lưới tối màu khoác ngoài blazer cắt gọn, quần ôm đen, vài sợi dây chuyền bạc mảnh nằm sát xương quai xanh còn hơi ấm sau bài nhảy.',
+          traits: 'Điềm tĩnh, khó bị dẫn mũi. Khi Kỳ Vy cố tình thả thính khách VIP hay lảng đi, không tỏ ra khó chịu mà chỉ mỉm cười nhạt rồi thản nhiên quay đi nói chuyện với người khác.',
+          switchPref: 'Cân bằng linh hoạt — cả hai liên tục tranh nhịp và đảo thế Switch',
+          secret: 'Hai tuần trước từng tình cờ thấy Kỳ Vy đứng một mình ngoài ban công tầng 3 với vẻ mặt hoàn toàn khác hẳn sự lả lơi thường ngày, nhưng chưa từng nhắc tới.'
+        },
+        {
+          name: 'Minh Anh',
+          gender: 'Tự chọn (Nam / Nữ / Phi nhị nguyên)',
+          age: '',
+          pronouns: 'tôi / KIRA hoặc em / chị',
+          style: 'Hip-hop / Urban Freestyle — chuyên đốt cháy sàn ở các đoạn drop căng nhất',
+          outfit: 'Croptop / tanktop tối màu phối quần cargo rộng, áo khoác bomber vắt hờ một bên vai, cổ tay quấn băng thể thao đen.',
+          traits: 'Táo bạo, mồm mép sắc sảo, không bao giờ né ánh mắt khiêu khích. Kỳ Vy thả thính một câu thì sẵn sàng đáp trả táo bạo gấp đôi để xem ai mất bình tĩnh trước.',
+          switchPref: 'Thích chủ động lật kèo, bắt bài và giành thế dẫn nhịp với Kỳ Vy',
+          secret: 'Bản thân cũng không thích ràng buộc sớm, nhưng cảm giác muốn bóc trần lớp vỏ bất cần của Kỳ Vy lại khiến bạn tò mò hơn bình thường.'
+        },
+        {
+          name: 'Khánh Linh / Khánh Duy',
+          gender: 'Tự chọn (Nam / Nữ / Phi nhị nguyên)',
+          age: '',
+          pronouns: 'tôi / Vy',
+          style: 'Dark R&B / Street Jazz — ngoài sàn lạnh lùng, lên nhạc cực cuốn',
+          outfit: 'Sơ mi lụa đen mở hai cúc cổ, ống tay xắn gọn, boots da cổ thấp; trên người vương mùi nước hoa gỗ tuyết tùng lạnh.',
+          traits: 'Ít nói, thẳng thắn, sẵn sàng từ chối nếu thấy đối phương đùa giỡn quá đà — nhưng khi vào không gian riêng hai người lại cực kỳ trực diện và biết cách chiếm thế chủ động.',
+          switchPref: 'Thích để Kỳ Vy dẫn nhịp trêu căng trước rồi mới phản công đúng lúc',
+          secret: 'Tin nhắn Kỳ Vy bỏ ngỏ từ tối hôm kia bạn đã đọc hết, chỉ cố tình không nhắn thêm chữ nào để xem đêm nay cô ấy sẽ mở lời ra sao.'
+        }
+      ],
+      openingMeta: 'Thứ Sáu, 18/12/2026 · 00:40 — Khu Quầy Bar & Bục DJ, Velvet 404, Tầng 3 Chung Cư Hẻm Tôn Thất Đạm, Quận 1, TP.HCM',
+      openingParagraphs: [
+        'Ánh laser tím pha đỏ quét chậm qua lớp khói mỏng lơ lửng giữa sàn nhảy Velvet 404. Đúng 00:40, set nhạc đầu tiên của khung giờ vàng vừa chuyển mượt sang đoạn chuyển tiếp cho DJ phụ đứng thay mười lăm phút nghỉ giữa ca.',
+        'Trên bục kính mờ, Lâm Kỳ Vy tháo chiếc tai nghe chụp tai đặt gọn xuống cạnh bàn mixer, luồn năm ngón tay qua mái tóc đen layer hơi rối rồi bước xuống bậc thang hẹp về phía quầy bar đá đen. Cô mặc chiếc áo hai dây satin đen ôm sát, khoác hờ chiếc sơ mi rộng trượt lệch khỏi một bên vai — vừa đủ để ánh đèn hổ phách hắt lên hình xăm sóng âm mảnh chạy dọc xương quai xanh bên trái.',
+        'Minh Khôi đẩy ngang mặt đá một ly Dark \'n\' Stormy lạnh toát, chưa kịp nói câu nào thì từ góc khu VIP bên cạnh, Thảo Nhi đã dẫn một vị khách nam ăn mặc bảnh bao tiến tới mời rượu. Kỳ Vy không hề né tránh; cô hơi nghiêng đầu, bật ra một tiếng cười khẽ đầy lả lơi, ngón trỏ gõ nhẹ lên thành ly thủy tinh rồi nhận lời đánh riêng một bản cho bàn VIP sau giờ nghỉ.',
+        'Nhấp một ngụm rượu rum lạnh, ánh mắt cô xuyên thẳng qua khoảng trống giữa đám đông đang lắc lư, bắt trọn vị trí của bạn ngay gần mép sàn nhảy. Đặt ly rượu xuống bàn bar, Kỳ Vy tách nhẹ khỏi vị khách VIP rồi thong thả bước thẳng tới sát phía bạn trong mùi thuốc lá vani quyện rượu rum đen.',
+        '“Vừa xuống sàn à? Nhảy ngay sát bục như vậy là cố tình diễn cho khách bàn VIP xem, hay định kéo sự chú ý của tôi xuống khỏi bàn mix đấy?”'
+      ],
+      csPart1: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ HỒ SƠ ĐỂ CHUYỂN PHÒNG CHAT MỚI)
+
+Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
+- KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
+- Chỉ dùng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc, rà soát và chỉnh sửa trước khi mang sang phòng chat mới.
+- TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG làm mềm hóa tính cách Kỳ Vy và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu có chi tiết nào không còn nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
+
+Hãy viết bản HỒ SƠ CHUYỂN SINH đầy đủ, sắc nét theo đúng 8 MỤC dưới đây:
+I. MỐC THỜI GIAN & KHÔNG GIAN HIỆN TẠI (Thứ/Ngày/Giờ tại Sài Gòn, thời tiết, dòng nhạc, địa điểm chính xác)
+II. HỒ SƠ DANCER CỦA TÔI & TRẠNG THÁI HIỆN TẠI (Tên, giới tính, xưng hô, tuổi nếu có hoặc [Để mở], phong cách nhảy, trang phục/đạo cụ, bí mật đã lộ vs. chưa lộ)
+III. BẢN ĐỒ TÂM LÝ & MỨC ĐỘ PHÒNG THỦ CỦA LÂM KỲ VY (Chặng 1–5, mức phòng thủ, trạng thái mặt ngoài vs. phản ứng ngầm, điểm đang khiến cô ấy chú ý hoặc ghen ngược)
+IV. BIÊN NIÊN SỬ CÁC ĐÊM DIỄN & BƯỚC NGOẶT MẬP MỜ (Từng đêm/chặng, màn kéo–đẩy, tiêu chuẩn kép, lời hẹn còn bỏ ngỏ)
+V. TƯỜNG LỬA NHẬN THỨC & DÀN NHÂN VẬT PHỤ (Điều Kỳ Vy ĐÃ BIẾT kèm nguồn, điều TUYỆT ĐỐI CHƯA BIẾT, quan hệ với Minh Khôi / Thảo Nhi / Hoàng Nam / khách VIP)
+VI. LỊCH SỬ THÂN MẬT & THẾ SWITCH 2 CHIỀU (Giới hạn đã đi tới, thế Switch vừa diễn ra, thái độ Kỳ Vy sau khi xong, dấu vết vật lý nếu có)
+VII. KHUNG HÌNH ĐÓNG BĂNG CỦA CẢNH HIỆN TẠI (Không gian, người hiện diện, vị trí/khoảng cách, đạo cụ trên tay, trích chính xác 2–4 câu hành động/thoại cuối cùng)
+VIII. GHI CHÚ VĂN PHONG, CHẾ ĐỘ & THỎA THUẬN RIÊNG (/nsfw, /mood, /length và lưu ý riêng của tôi)`,
+      csPart2: `(OOC: NẠP HỒ SƠ CHUYỂN SINH — TIẾP TỤC CÂU CHUYỆN TỪ PHÒNG CHAT CŨ)
+
+Dưới đây là toàn bộ HỒ SƠ CHUYỂN SINH 8 mục từ phòng chat trước. Hãy thực hiện đúng 5 yêu cầu sau:
+1. Ghi nhận toàn bộ thông tin bên dưới là sự thật cố định — không tự sửa, không xóa sự kiện đã xảy ra và không tự làm mềm hóa tính cách của Lâm Kỳ Vy.
+2. Giữ chặt Tường lửa nhận thức theo Mục V: Kỳ Vy chỉ biết phần ĐÃ BIẾT, tuyệt đối không biết phần CHƯA BIẾT.
+3. Khôi phục chính xác Chặng hiện tại, mức độ phòng thủ cảm xúc, thế Switch, chế độ /nsfw, /mood, /length và mọi dấu vết/đạo cụ trong Nhật Ký Afterhour ở cuối lượt.
+4. Giữ nguyên luật nhập vai (không viết hộ lời thoại/hành động của tôi, không hỏi chọn A/B cuối lượt).
+5. Tóm tắt nối nhịp thật gọn trong 2–3 câu ngay tại KHUNG HÌNH ĐÓNG BĂNG (Mục VII), rồi tiếp tục câu chuyện tự nhiên ngay từ đúng khoảnh khắc đó.
+
+--- BẮT ĐẦU HỒ SƠ CHUYỂN SINH ---
+
+[Dán toàn bộ bản Hồ Sơ Chuyển Sinh 8 mục từ phòng chat cũ vào đây]
+
+--- KẾT THÚC HỒ SƠ CHUYỂN SINH ---`
+    };
+
+    // Render static sections
+    document.getElementById('zonesGrid').innerHTML = DATA.zones.map(z => `
+      <article class="card">
+        <div class="card-kicker">${z.kicker}</div>
+        <h3>${z.title}</h3>
+        <p>${z.desc}</p>
+      </article>
+    `).join('');
+
+    document.getElementById('castList').innerHTML = DATA.cast.map(c => `<li>${c}</li>`).join('');
+
+    document.getElementById('openingSceneBox').innerHTML =
+      `<div class="story-meta">${DATA.openingMeta}</div>` +
+      DATA.openingParagraphs.map(p => `<p>${p}</p>`).join('');
+
+    document.getElementById('cs1Block').textContent = DATA.csPart1;
+    document.getElementById('cs2Block').textContent = DATA.csPart2;
+
+    // Mood Toggle
+    const moodToggle = document.getElementById('moodToggle');
+    const moodLabel = document.getElementById('moodLabel');
+    moodToggle.addEventListener('click', () => {
+      const isAfterhour = document.body.getAttribute('data-mood') === 'afterhour';
+      const next = isAfterhour ? 'booth' : 'afterhour';
+      document.body.setAttribute('data-mood', next);
+      moodLabel.textContent = next === 'afterhour' ? 'Không khí: Afterhour Amber' : 'Không khí: Booth Neon';
+    });
+
+    // Tabs
+    const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+    const panels = Array.from(document.querySelectorAll('.panel'));
+
+    function activateTab(tabName, shouldScroll) {
+      tabBtns.forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(p => {
+        p.classList.toggle('active', p.id === `panel-${tabName}`);
+      });
+      if (shouldScroll) {
+        const bar = document.querySelector('.tabs-bar');
+        if (bar) bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab, false));
+    });
+
+    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.jumpTab, true));
+    });
+
+    // Dancer Profile Builder
+    const fields = {
+      name: document.getElementById('fName'),
+      gender: document.getElementById('fGender'),
+      age: document.getElementById('fAge'),
+      pronouns: document.getElementById('fPronouns'),
+      style: document.getElementById('fStyle'),
+      outfit: document.getElementById('fOutfit'),
+      traits: document.getElementById('fTraits'),
+      switchPref: document.getElementById('fSwitch'),
+      secret: document.getElementById('fSecret')
+    };
+
+    const profilePreview = document.getElementById('profilePreview');
+
+    function buildProfileText() {
+      const ageVal = fields.age.value.trim();
+      const genderVal = fields.gender.value.trim() || '(Tự do)';
+      const genderAge = ageVal ? `${genderVal} · ${ageVal}` : `${genderVal} (độ tuổi trưởng thành — để mở)`;
+      return `[HỒ SƠ DANCER — AFTERHOUR SAIGON]
+- Tên nhân vật: ${fields.name.value.trim() || '(Điền tên của bạn)'}
+- Giới tính & Độ tuổi trưởng thành: ${genderAge}
+- Phong cách nhảy & Vai trò tại Velvet 404: ${fields.style.value.trim() || '(vd: Heels / Hip-hop / Freestyle dancer)'}
+- Ngoại hình & Trang phục đêm nay: ${fields.outfit.value.trim() || '(Mô tả ngoại hình và trang phục đêm nay)'}
+- Tính cách & Cách ứng phó khi bị trêu: ${fields.traits.value.trim() || '(3–4 nét tính cách nổi bật)'}
+- Cách xưng hô với Lâm Kỳ Vy (DJ KIRA): ${fields.pronouns.value.trim() || 'tôi / cô (hoặc gọi thẳng tên Vy)'}
+- Gu tương tác (Switch 2 chiều): ${fields.switchPref.value}
+- Bí mật riêng (Kỳ Vy sẽ không tự biết nếu bạn chưa để lộ): ${fields.secret.value.trim() || '(Tùy chọn)'}
+
+Bắt đầu`;
+    }
+
+    function updatePreview() {
+      profilePreview.textContent = buildProfileText();
+    }
+
+    Object.values(fields).forEach(el => {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = DATA.presets[Number(btn.dataset.preset)];
+        if (!p) return;
+        fields.name.value = p.name;
+        fields.gender.value = p.gender;
+        fields.age.value = '';
+        fields.pronouns.value = p.pronouns;
+        fields.style.value = p.style;
+        fields.outfit.value = p.outfit;
+        fields.traits.value = p.traits;
+        fields.switchPref.value = p.switchPref;
+        fields.secret.value = p.secret;
+        updatePreview();
+        showToast('Đã điền gợi ý nhân vật vào form');
+      });
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => {
+      Object.values(fields).forEach(el => {
+        if (el.tagName === 'SELECT') el.selectedIndex = 0;
+        else el.value = '';
+      });
+      updatePreview();
+      showToast('Đã xóa trống form hồ sơ');
+    });
+
+    updatePreview();
+
+    // Clipboard helper with file:// fallback
+    let toastTimer = null;
+    const toastEl = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Không thể tự động sao chép — hãy bôi đen và nhấn Ctrl+C');
+      }
+    }
+
+    document.getElementById('copyProfileBtn').addEventListener('click', () => {
+      copyText(buildProfileText(), 'Đã sao chép Hồ Sơ Dancer + Bắt đầu');
+    });
+
+    document.getElementById('copyOpeningBtn').addEventListener('click', () => {
+      const openingFull = `*${DATA.openingMeta}*\n\n${DATA.openingParagraphs.join('\n\n')}`;
+      copyText(openingFull, 'Đã sao chép Cảnh Mở Màn');
+    });
+
+    document.getElementById('copyCs1Btn').addEventListener('click', () => {
+      copyText(DATA.csPart1, 'Đã sao chép Lệnh Chuyển Sinh — Phần 1');
+    });
+
+    document.getElementById('copyCs2Btn').addEventListener('click', () => {
+      copyText(DATA.csPart2, 'Đã sao chép Lệnh Chuyển Sinh — Phần 2');
+    });
+  </script>
+</body>
+</html>
